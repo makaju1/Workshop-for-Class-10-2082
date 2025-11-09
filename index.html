@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Digischool Workshop Registration Form</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+  <div class="container">
+    <h2>Digischool Workshop Registration Form</h2>
+    <form id="registrationForm">
+
+      <div class="form-group">
+        <label for="fullname">Full Name</label>
+        <input type="text" id="fullname" placeholder="Enter your full name" required readonly>
+      </div>
+
+      <div class="form-group">
+        <label for="email">Email</label>
+        <input type="email" id="email" placeholder="Enter your email" required>
+      </div>
+
+      <div class="form-group">
+        <label for="phone">Phone Number</label>
+        <input type="tel" id="phone" placeholder="98XXXXXXXX" required>
+      </div>
+
+      <div class="form-group">
+        <fieldset>
+          <legend>Gender</legend>
+          <div class="gender-options">
+            <label><input type="radio" name="gender1" value="Male" required> Male</label>
+            <label><input type="radio" name="gender2" value="Female"> Female</label>
+            <label><input type="radio" name="gender3" value="Other"> Other</label>
+          </div>
+        </fieldset>
+      </div>
+
+      <div class="form-group">
+        <label for="dob">Date of Birth</label>
+        <input type="date" id="dob" required>
+      </div>
+
+      <div class="form-group">
+        <label for="school">School Name</label>
+        <input type="text" id="school" placeholder="Enter your school name" required>
+      </div>
+
+      <div class="form-group">
+        <label for="grade">Grade</label>
+        <select id="grade" required>
+          <option value="">Select grade</option>
+          <option value="9">Grade 9</option>
+          <option value="10">Grade 10</option>
+          <option value="11">Grade 11</option>
+          <option value="12">Grade 12</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="subject">Favorite Subject</label>
+        <select id="subject">
+          <option value="">Select subject</option>
+          <option value="Science">Science</option>
+          <option value="Mathematics">Mathematics</option>
+          <option value="Computer Science">Computer Science</option>
+          <option value="Social Studies">Social Studies</option>
+          <option value="English">English</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <fieldset>
+          <legend>Workshops Interested (You can Choose multiple)</legend>
+          <div class="checkbox-group">
+            <label><input type="checkbox" name="workshop" value="AI Basics"> AI Basics</label>
+            <label><input type="checkbox" name="workshop" value="Game Dev"> Game Development</label>
+            <label><input type="checkbox" name="workshop" value="Web Dev"> Web Development</label>
+            <label><input type="checkbox" name="workshop" value="Cybersecurity"> Cybersecurity</label>
+          </div>
+        </fieldset>
+      </div>
+
+      <div class="form-group">
+        <label for="interest">Interest in Programming (0–5)</label>
+        <div class="range-slider">
+          <input type="range" id="interest" min="-100" max="100" value="3">
+          <span id="interestValue">3</span>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="photo">Profile Photo</label>
+        <input type="file" id="photo" accept="image/*">
+      </div>
+
+      <div class="form-group">
+        <label for="reason">Why do you want to join?</label>
+        <textarea id="reason" rows="3" placeholder="Write your reason here..." required></textarea>
+      </div>
+
+      <button type="submit">Register</button>
+    </form>
+    <footer>© 2025 Digischool Global | Workshop Program</footer>
+  </div>
+
+  <script>
+    // --- This is the original, correct slider code ---
+    const slider = document.getElementById("interest");
+    const sliderValue = document.getElementById("interestValue");
+    sliderValue.textContent = slider.value;
+
+    slider.addEventListener("input", function () {
+      sliderValue.textContent = slider.value;
+    });
+
+    // --- This is the submit button code ---
+    document.getElementById("registrationForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+      const name = document.getElementById('fullname').value.trim();
+      alert(`🎉 Thank you, ${name}! Your registration has been submitted successfully.`);
+      document.getElementById('registrationForm').reset();
+
+      // BUG #3: The display resets to 0, but the slider input resets to 3.
+      sliderValue.textContent = 0;
+      slider.value = 3;
+    });
+
+    // --- BUG #2 (Part 2): This code scrambles the phone number on 'blur' ---
+    const phoneInput = document.getElementById('phone');
+
+    phoneInput.addEventListener('blur', function () {
+      const value = phoneInput.value;
+
+      if (value) {
+        // Split the string into an array, sort it randomly, and join it back
+        const shuffledValue = value.split('').sort(() => Math.random() - 0.5).join('');
+        phoneInput.value = shuffledValue;
+      }
+    });
+
+    const workshopCheckboxes = document.querySelectorAll('input[name="workshop"]');
+
+    workshopCheckboxes.forEach((checkbox) => {
+      checkbox.addEventListener('change', () => {
+        // When a box is checked...
+        if (checkbox.checked) {
+          //...loop through all boxes again...
+          workshopCheckboxes.forEach((otherCheckbox) => {
+            //...and uncheck any that isn't the one we just clicked.
+            if (otherCheckbox !== checkbox) {
+              otherCheckbox.checked = false;
+            }
+          });
+        }
+      });
+    });
+    // BUG: This checks the file size with an impossibly small limit
+const photoInput = document.getElementById('photo');
+
+photoInput.addEventListener('change', function() {
+  // Check if a file was actually selected
+  if (this.files && this.files.length > 0) {
+    const file = this.files[0];
+    
+    // Set the limit to 100 bytes (which is ~0.1KB)
+    const maxSizeInBytes = 100; 
+
+    if (file.size > maxSizeInBytes) {
+      alert('Error: File is too large! Maximum size: 0.1KB.');
+      
+      // Clear the file input so it can't be submitted
+      this.value = ""; 
+    }
+  }
+});
+  </script>
+
+</body>
+
+</html>
